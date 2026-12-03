@@ -275,6 +275,21 @@
       font-size: 12.5px;
       color: var(--text-muted);
     }
+    .media-direct-link {
+      color: var(--spotify);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+    .media-direct-link:hover {
+      color: #86efac;
+      text-decoration: underline;
+    }
     .media-embed-frame {
       width: 100%;
       border-radius: 12px;
@@ -358,7 +373,7 @@
       <div class="arrow-icon">➔</div>
     </a>
 
-    <!-- 2. Spotify Podcast On-Page Embed Player (Press Play Right Here!) -->
+    <!-- 2. Spotify Podcast On-Page Embed Player (Updated with your exact link) -->
     <div class="media-card-box">
       <div class="media-card-header">
         <div class="media-card-identity">
@@ -375,6 +390,9 @@
             <p>กดปุ่ม Play เพื่อฟังรายการพอดแคสต์ บทสนทนา และเรื่องราวนวัตกรรมดิจิทัลได้ทันที</p>
           </div>
         </div>
+        <a href="https://open.spotify.com/show/1d795WTqCXwrKXRVKH9Sxl?si=590c836a06684049" target="_blank" rel="noopener" class="media-direct-link" title="เปิดใน Spotify">
+          เปิดในแอป ↗
+        </a>
       </div>
       <!-- Spotify Official Podcast Player Widget -->
       <div class="media-embed-frame">
@@ -405,6 +423,9 @@
             <p>ฟังผลงานเพลง ดนตรีประกอบเกม และซาวด์แทร็กต้นฉบับได้โดยตรงในหน้านี้</p>
           </div>
         </div>
+        <a href="https://open.spotify.com/artist/424MUGESEhrJjHlenlg4rj?si=B78dY-rjRjmqeN-cNqLz_g" target="_blank" rel="noopener" class="media-direct-link" style="color: #c084fc;" title="เปิดโปรไฟล์ศิลปิน">
+          โปรไฟล์ศิลปิน ↗
+        </a>
       </div>
       <!-- Spotify Official Artist Player Widget -->
       <div class="media-embed-frame">
