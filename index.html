@@ -3,23 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aniruth Soongsuwan — Official Portfolio & Works</title>
-  <meta name="description" content="Official Portfolio of Aniruth Soongsuwan: 3D Game Development, Spotify Music & Podcasts, Kindle E-Books, Freelance Services, and AI Automation.">
+  <title>Aniruth Soongsuwan — AI Creator & Media Portfolio</title>
+  <meta name="description" content="Official AI Creator Portfolio of Aniruth Soongsuwan: 3D Voxel RPG Games, Built-in Spotify Podcasts & Music, Kindle Books, and AI Automation Systems.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a' stroke='%2338bdf8' stroke-width='2'/%3E%3Ctext x='50%25' y='55%25' fill='%2338bdf8' font-size='32' font-family='sans-serif' font-weight='900' text-anchor='middle' dominant-baseline='central'%3EAS%3C/text%3E%3C/svg%3E">
   <style>
     :root {
-      --bg: #070d19;
-      --card-bg: rgba(15, 23, 42, 0.75);
+      --bg: #070c18;
+      --card-bg: rgba(15, 23, 42, 0.78);
       --card-border: rgba(148, 163, 184, 0.18);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --cyan: #38bdf8;
+      --cyan-glow: rgba(56, 189, 248, 0.35);
       --blue: #2563eb;
       --gold: #f59e0b;
       --pink: #ec4899;
       --emerald: #10b981;
       --spotify: #1db954;
-      --radius: 18px;
+      --spotify-glow: rgba(29, 185, 84, 0.35);
+      --radius: 20px;
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,44 +33,65 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 48px 20px 32px 20px;
+      padding: 42px 18px 36px 18px;
       background-image: 
-        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(236, 72, 153, 0.08) 0%, transparent 45%);
+        radial-gradient(circle at 10% 10%, rgba(56, 189, 248, 0.1) 0%, transparent 45%),
+        radial-gradient(circle at 90% 20%, rgba(29, 185, 84, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(236, 72, 153, 0.09) 0%, transparent 50%);
       background-attachment: fixed;
     }
 
-    /* Header Profile */
+    /* Profile Header */
     .profile-section {
       text-align: center;
-      max-width: 620px;
-      margin-bottom: 36px;
+      max-width: 660px;
+      margin-bottom: 32px;
+    }
+    .avatar-container {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 16px;
     }
     .avatar-wrap {
-      width: 100px;
-      height: 100px;
+      width: 104px;
+      height: 104px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      display: inline-flex;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 38px;
-      margin-bottom: 18px;
-      border: 3px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.35);
+      font-size: 42px;
+      border: 2.5px solid var(--cyan);
+      box-shadow: 0 0 32px var(--cyan-glow), 0 8px 24px rgba(0,0,0,0.5);
+    }
+    .creator-verified-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      background: linear-gradient(135deg, var(--spotify), #10b981);
+      color: #fff;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      border: 2px solid var(--bg);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
     }
     .profile-name {
-      font-size: clamp(26px, 4vw, 34px);
-      font-weight: 900;
+      font-size: clamp(28px, 4.5vw, 36px);
+      font-weight: 950;
       letter-spacing: -0.5px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       background: linear-gradient(135deg, #ffffff 40%, var(--cyan) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .profile-bio {
       color: var(--text-muted);
-      font-size: 15px;
+      font-size: 14.5px;
       line-height: 1.6;
     }
     .profile-pills {
@@ -86,27 +109,33 @@
       font-weight: 700;
       padding: 4px 12px;
       border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
     .pill.spotify {
-      color: var(--spotify);
-      border-color: rgba(29, 185, 84, 0.35);
+      color: #86efac;
+      border-color: rgba(29, 185, 84, 0.4);
+      background: rgba(29, 185, 84, 0.1);
     }
 
-    /* Links Grid */
+    /* Links & Embed Hub */
     .links-container {
       width: 100%;
-      max-width: 620px;
+      max-width: 660px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
+
+    /* Standard Card Link */
     .card-link {
       background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1.5px solid var(--card-border);
       border-radius: var(--radius);
-      padding: 20px 22px;
+      padding: 18px 22px;
       text-decoration: none;
       color: var(--text-main);
       display: flex;
@@ -133,27 +162,14 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
     .card-link.featured {
-      border-color: rgba(56, 189, 248, 0.4);
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.8) 100%);
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.85) 100%);
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.2);
     }
-    .card-link.featured::before {
-      background: var(--cyan);
-    }
-    .card-link.marketing::before {
-      background: var(--pink);
-    }
-    .card-link.spotify-music::before {
-      background: var(--spotify);
-    }
-    .card-link.spotify-podcast::before {
-      background: #34d399;
-    }
-    .card-link.kindle::before {
-      background: var(--gold);
-    }
-    .card-link.fastwork::before {
-      background: var(--emerald);
-    }
+    .card-link.featured::before { background: var(--cyan); }
+    .card-link.marketing::before { background: var(--pink); }
+    .card-link.kindle::before { background: var(--gold); }
+    .card-link.fastwork::before { background: var(--emerald); }
 
     .card-left {
       display: flex;
@@ -161,25 +177,16 @@
       gap: 16px;
     }
     .card-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
       background: rgba(30, 41, 59, 0.8);
       border: 1px solid var(--card-border);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 24px;
       flex-shrink: 0;
-    }
-    .card-icon.spotify-icon {
-      background: rgba(29, 185, 84, 0.12);
-      border-color: rgba(29, 185, 84, 0.35);
-    }
-    .card-icon.spotify-icon svg {
-      width: 26px;
-      height: 26px;
-      fill: var(--spotify);
     }
     .card-text h2 {
       font-size: 16.5px;
@@ -195,21 +202,6 @@
       color: var(--text-muted);
       line-height: 1.45;
     }
-    .badge-tag {
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 5px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .badge-play { background: rgba(56, 189, 248, 0.2); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.4); }
-    .badge-press { background: rgba(236, 72, 153, 0.2); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.4); }
-    .badge-spotify-music { background: rgba(29, 185, 84, 0.2); color: #86efac; border: 1px solid rgba(29, 185, 84, 0.45); }
-    .badge-spotify-podcast { background: rgba(52, 211, 153, 0.2); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.45); }
-    .badge-book { background: rgba(245, 158, 11, 0.2); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.4); }
-    .badge-work { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
-
     .arrow-icon {
       font-size: 18px;
       color: var(--cyan);
@@ -220,6 +212,98 @@
     .card-link:hover .arrow-icon {
       transform: translateX(4px);
     }
+
+    /* Embedded Media Containers (Spotify Player On-Page) */
+    .media-card-box {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    .media-card-box::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--spotify);
+    }
+    .media-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .media-card-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .media-icon-spotify {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(29, 185, 84, 0.15);
+      border: 1.5px solid rgba(29, 185, 84, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .media-icon-spotify svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--spotify);
+    }
+    .media-title-wrap h2 {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .media-title-wrap p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .media-embed-frame {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #121212;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+    .media-embed-frame iframe {
+      display: block;
+      width: 100%;
+      border: none;
+    }
+
+    /* Tags & Badges */
+    .badge-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge-play { background: rgba(56, 189, 248, 0.2); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.4); }
+    .badge-press { background: rgba(236, 72, 153, 0.2); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.4); }
+    .badge-podcast { background: rgba(29, 185, 84, 0.2); color: #86efac; border: 1px solid rgba(29, 185, 84, 0.4); }
+    .badge-music { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.4); }
+    .badge-book { background: rgba(245, 158, 11, 0.2); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-work { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
 
     /* Footer */
     footer {
@@ -239,86 +323,111 @@
 
   <!-- Header Profile -->
   <header class="profile-section">
-    <div class="avatar-wrap">⚔️</div>
+    <div class="avatar-container">
+      <div class="avatar-wrap">⚔️</div>
+      <div class="creator-verified-badge" title="Verified Creator">✓</div>
+    </div>
     <h1 class="profile-name">Aniruth Soongsuwan</h1>
     <p class="profile-bio">
-      Game Developer • Music Producer • Podcast Creator • Digital Author • AI Automation
+      3D Game Developer • Spotify Music & Podcast Creator • Digital Author • AI Automation
     </p>
     <div class="profile-pills">
-      <span class="pill">WebGL / Three.js</span>
-      <span class="pill spotify">Spotify Music</span>
-      <span class="pill spotify">Spotify Podcast</span>
-      <span class="pill">Kindle Publishing</span>
-      <span class="pill">Fastwork Freelancer</span>
+      <span class="pill">🎮 WebGL & 3D Voxel</span>
+      <span class="pill spotify">🎙️ Spotify Podcaster</span>
+      <span class="pill spotify">🎵 Music Producer</span>
+      <span class="pill">📚 Kindle E-Books</span>
+      <span class="pill">💼 Fastwork Services</span>
     </div>
   </header>
 
-  <!-- Links Grid -->
+  <!-- Links Grid & Embedded Media -->
   <main class="links-container">
 
-    <!-- 1. Play Game Link -->
-    <a href="/game/" class="card-link featured">
+    <!-- 1. Play Game Link (Updated to voxelcrazygame folder) -->
+    <a href="http://aniruthsoongsuwan.online/voxelcrazygame/" class="card-link featured">
       <div class="card-left">
-        <div class="card-icon">🎮</div>
+        <div class="card-icon">⚔️</div>
         <div class="card-text">
           <h2>
             Aetheris: Voxel Sky City RPG
-            <span class="badge-tag badge-play">Live 3D Game</span>
+            <span class="badge-tag badge-play">Play Live Game</span>
           </h2>
-          <p>เกมผจญภัย Action RPG 3D เหนือหมู่เกาะลอยฟ้า 8 โซน (WebGL / PC / iPhone / iPad)</p>
+          <p>เกม Action RPG 3D เหนือหมู่เกาะลอยฟ้า 8 โซน ตีบวกดาบเปลี่ยนสี และล่าชุดเกราะ 45 วินาที</p>
         </div>
       </div>
       <div class="arrow-icon">➔</div>
     </a>
 
-    <!-- 2. Marketing Portal & Press Kit Link -->
+    <!-- 2. Spotify Podcast On-Page Embed Player (Press Play Right Here!) -->
+    <div class="media-card-box">
+      <div class="media-card-header">
+        <div class="media-card-identity">
+          <div class="media-icon-spotify">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zm0 16a6.006 6.006 0 0 0 5.917-5H20a8.008 8.008 0 0 1-7 7.93V23h-2v-2.07A8.008 8.008 0 0 1 4 13h2.083A6.006 6.006 0 0 0 12 18z"/>
+            </svg>
+          </div>
+          <div class="media-title-wrap">
+            <h2>
+              Official Spotify Podcast
+              <span class="badge-tag badge-podcast">Listen Now</span>
+            </h2>
+            <p>กดปุ่ม Play เพื่อฟังรายการพอดแคสต์ บทสนทนา และเรื่องราวนวัตกรรมดิจิทัลได้ทันที</p>
+          </div>
+        </div>
+      </div>
+      <!-- Spotify Official Podcast Player Widget -->
+      <div class="media-embed-frame">
+        <iframe 
+          src="https://open.spotify.com/embed/show/1d795WTqCXwrKXRVKH9Sxl?utm_source=generator&theme=0" 
+          width="100%" 
+          height="152" 
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+
+    <!-- 3. Spotify Music On-Page Embed Player (Press Play Right Here!) -->
+    <div class="media-card-box">
+      <div class="media-card-header">
+        <div class="media-card-identity">
+          <div class="media-icon-spotify" style="border-color: rgba(168,85,247,0.4); background: rgba(168,85,247,0.15);">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="fill: #c084fc;">
+              <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.502 17.31c-.215.353-.676.467-1.028.252-2.824-1.725-6.38-2.115-10.568-1.158-.403.092-.808-.16-.9-.563-.092-.403.16-.807.563-.9 4.582-1.047 8.513-.6 11.68 1.343.353.216.467.676.253 1.028zm1.468-3.262c-.27.44-.848.578-1.288.307-3.232-1.986-8.16-2.56-11.984-1.4-1-.497.15-.99-.347-1.14-.496-.15-.99.347-1.14.497 4.372-1.326 9.805-.683 13.515 1.597.44.27.578.847.307 1.288l-.403-.307zm.126-3.41c-3.876-2.302-10.28-2.514-14.01-1.38-.593.18-1.22-.16-1.4-.753-.18-.593.16-1.22.753-1.4 4.29-1.302 11.353-1.056 15.82 1.596.533.316.708 1.01.392 1.543-.316.533-1.01.708-1.543.392l-.012.002z"/>
+            </svg>
+          </div>
+          <div class="media-title-wrap">
+            <h2>
+              Spotify Original Music
+              <span class="badge-tag badge-music">Track Stream</span>
+            </h2>
+            <p>ฟังผลงานดนตรีประกอบเกม ซาวด์แทร็กต้นฉบับ และเสียงสังเคราะห์คุณภาพสูงในหน้านี้</p>
+          </div>
+        </div>
+      </div>
+      <!-- Spotify Official Music Player Widget -->
+      <div class="media-embed-frame">
+        <iframe 
+          src="https://open.spotify.com/embed/artist/4Z8W4fKeB5YxbusRsdQVPb?utm_source=generator&theme=0" 
+          width="100%" 
+          height="152" 
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+
+    <!-- 4. Marketing Portal & Press Kit Link -->
     <a href="/marketing/" class="card-link marketing">
       <div class="card-left">
         <div class="card-icon">🎨</div>
         <div class="card-text">
           <h2>
-            Game Marketing Portal & Press Kit
+            CrazyGames Media & Press Kit
             <span class="badge-tag badge-press">Press Assets</span>
           </h2>
-          <p>หน้าประชาสัมพันธ์ วิดีโอตัวอย่างเกม และสตูดิโอเรนเดอร์ภาพปก 3 ขนาดสำหรับ CrazyGames</p>
-        </div>
-      </div>
-      <div class="arrow-icon">➔</div>
-    </a>
-
-    <!-- 3. Spotify Music Link -->
-    <a href="https://open.spotify.com/" target="_blank" rel="noopener" class="card-link spotify-music">
-      <div class="card-left">
-        <div class="card-icon spotify-icon">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.502 17.31c-.215.353-.676.467-1.028.252-2.824-1.725-6.38-2.115-10.568-1.158-.403.092-.808-.16-.9-.563-.092-.403.16-.807.563-.9 4.582-1.047 8.513-.6 11.68 1.343.353.216.467.676.253 1.028zm1.468-3.262c-.27.44-.848.578-1.288.307-3.232-1.986-8.16-2.56-11.984-1.4-1-.497.15-.99-.347-1.14-.496-.15-.99.347-1.14.497 4.372-1.326 9.805-.683 13.515 1.597.44.27.578.847.307 1.288l-.403-.307zm.126-3.41c-3.876-2.302-10.28-2.514-14.01-1.38-.593.18-1.22-.16-1.4-.753-.18-.593.16-1.22.753-1.4 4.29-1.302 11.353-1.056 15.82 1.596.533.316.708 1.01.392 1.543-.316.533-1.01.708-1.543.392l-.012.002z"/>
-          </svg>
-        </div>
-        <div class="card-text">
-          <h2>
-            Spotify Music & Tracks
-            <span class="badge-tag badge-spotify-music">Original Tracks</span>
-          </h2>
-          <p>ผลงานเพลง ซาวด์แทร็กเกม และดนตรีแนวสร้างสรรค์บน Spotify (กดฟังเพลงได้ทันที)</p>
-        </div>
-      </div>
-      <div class="arrow-icon">➔</div>
-    </a>
-
-    <!-- 4. Spotify Podcast Link (Updated with your direct show URL) -->
-    <a href="https://open.spotify.com/show/1d795WTqCXwrKXRVKH9Sxl?si=zyPNUAWGQkSqYlxMWmDyOA" target="_blank" rel="noopener" class="card-link spotify-podcast">
-      <div class="card-left">
-        <div class="card-icon spotify-icon">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zm0 16a6.006 6.006 0 0 0 5.917-5H20a8.008 8.008 0 0 1-7 7.93V23h-2v-2.07A8.008 8.008 0 0 1 4 13h2.083A6.006 6.006 0 0 0 12 18z"/>
-          </svg>
-        </div>
-        <div class="card-text">
-          <h2>
-            Spotify Podcast Shows
-            <span class="badge-tag badge-spotify-podcast">Podcast Show</span>
-          </h2>
-          <p>ฟังรายการพอดแคสต์ บทสนทนา และเรื่องเล่าแนวความคิด นวัตกรรมดิจิทัลได้บน Spotify</p>
+          <p>สตูดิโอเรนเดอร์ภาพหน้าปกเกม 3 ขนาด (16:9 / 2:3 / 1:1) และตัวอย่างวิดีโอโปรโมต</p>
         </div>
       </div>
       <div class="arrow-icon">➔</div>
@@ -330,25 +439,25 @@
         <div class="card-icon">📚</div>
         <div class="card-text">
           <h2>
-            Amazon Kindle E-Books
-            <span class="badge-tag badge-book">Self-Publishing</span>
+            Amazon Kindle Publications
+            <span class="badge-tag badge-book">E-Books</span>
           </h2>
-          <p>ผลงานหนังสืออิเล็กทรอนิกส์และงานเขียนที่จัดทำและตีพิมพ์แล้วบน Amazon</p>
+          <p>ผลงานหนังสืออิเล็กทรอนิกส์ จัดหน้าด้วย Apple Pages วางจำหน่ายบน Amazon KDP</p>
         </div>
       </div>
       <div class="arrow-icon">➔</div>
     </a>
 
-    <!-- 6. Fastwork Services Link -->
+    <!-- 6. Fastwork Freelance Services Link -->
     <a href="https://fastwork.co/" target="_blank" rel="noopener" class="card-link fastwork">
       <div class="card-left">
         <div class="card-icon">💼</div>
         <div class="card-text">
           <h2>
-            Fastwork Freelance & Services
+            Fastwork Freelance & AI Systems
             <span class="badge-tag badge-work">Hire Me</span>
           </h2>
-          <p>บริการรับจ้างออกแบบ คอนเทนต์สร้างสรรค์ และระบบ Multi-Agent AI Automation</p>
+          <p>บริการด้านคอนเทนต์สร้างสรรค์และระบบ Multi-Agent AI Automation สำหรับโซเชียลมีเดีย</p>
         </div>
       </div>
       <div class="arrow-icon">➔</div>
@@ -358,7 +467,7 @@
 
   <!-- Footer -->
   <footer>
-    <p>© 2026 <a href="https://aniruthsoongsuwan.online">aniruthsoongsuwan.online</a> • All rights reserved.</p>
+    <p>© 2026 <a href="https://aniruthsoongsuwan.online">aniruthsoongsuwan.online</a> • AI Creator Portfolio</p>
   </footer>
 
 </body>
